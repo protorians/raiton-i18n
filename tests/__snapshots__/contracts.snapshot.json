@@ -1,0 +1,246 @@
+{
+  "http": {
+    "health": {
+      "method": "GET",
+      "path": "/i18n/health"
+    },
+    "locales": {
+      "method": "GET",
+      "path": "/i18n/locales"
+    },
+    "registerLocale": {
+      "method": "POST",
+      "path": "/i18n/locales"
+    },
+    "namespaces": {
+      "method": "GET",
+      "path": "/i18n/namespaces"
+    },
+    "catalogs": {
+      "method": "GET",
+      "path": "/i18n/catalogs"
+    },
+    "publishCatalog": {
+      "method": "POST",
+      "path": "/i18n/catalogs/publish"
+    },
+    "messages": {
+      "method": "GET",
+      "path": "/i18n/messages"
+    },
+    "translate": {
+      "method": "POST",
+      "path": "/i18n/translate"
+    },
+    "negotiate": {
+      "method": "POST",
+      "path": "/i18n/negotiate"
+    },
+    "overrides": {
+      "method": "GET",
+      "path": "/i18n/overrides"
+    },
+    "declareOverride": {
+      "method": "POST",
+      "path": "/i18n/overrides/declare"
+    },
+    "deleteOverride": {
+      "method": "DELETE",
+      "path": "/i18n/overrides/delete"
+    },
+    "ciCheck": {
+      "method": "POST",
+      "path": "/i18n/ci/check"
+    },
+    "ciExtract": {
+      "method": "POST",
+      "path": "/i18n/ci/extract"
+    }
+  },
+  "cqrs": [
+    {
+      "name": "i18n.catalog.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.catalog.publish",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.ci.check",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.ci.extract",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.format",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.health",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.locale.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.locale.register",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.message.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.namespace.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.negotiate",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.override.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.override.delete",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "i18n.override.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.translate",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "i18n.translation.list",
+      "kind": "query",
+      "version": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "i18n.catalog.published",
+      "version": 1
+    },
+    {
+      "name": "i18n.check.completed",
+      "version": 1
+    },
+    {
+      "name": "i18n.check.failed",
+      "version": 1
+    },
+    {
+      "name": "i18n.installation.completed",
+      "version": 1
+    },
+    {
+      "name": "i18n.locale.negotiated",
+      "version": 1
+    },
+    {
+      "name": "i18n.locale.registered",
+      "version": 1
+    },
+    {
+      "name": "i18n.message.invalid",
+      "version": 1
+    },
+    {
+      "name": "i18n.message.missing",
+      "version": 1
+    },
+    {
+      "name": "i18n.message.rendered",
+      "version": 1
+    },
+    {
+      "name": "i18n.namespace.declared",
+      "version": 1
+    },
+    {
+      "name": "i18n.override.declared",
+      "version": 1
+    },
+    {
+      "name": "i18n.override.deleted",
+      "version": 1
+    },
+    {
+      "name": "i18n.override.rejected",
+      "version": 1
+    },
+    {
+      "name": "i18n.started",
+      "version": 1
+    },
+    {
+      "name": "i18n.variable.missing",
+      "version": 1
+    }
+  ],
+  "agents": [
+    {
+      "name": "i18n.translate",
+      "scopes": [
+        "i18n:translate"
+      ]
+    },
+    {
+      "name": "i18n.catalog",
+      "scopes": [
+        "i18n:catalog:read"
+      ]
+    },
+    {
+      "name": "i18n.locales",
+      "scopes": [
+        "i18n:read"
+      ]
+    },
+    {
+      "name": "i18n.negotiate",
+      "scopes": [
+        "i18n:read"
+      ]
+    },
+    {
+      "name": "i18n.override",
+      "scopes": [
+        "i18n:override:write"
+      ]
+    }
+  ],
+  "studio": [
+    "locales",
+    "catalogs",
+    "messages",
+    "translations",
+    "translator",
+    "overrides",
+    "ci",
+    "health"
+  ]
+}

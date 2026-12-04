@@ -1,0 +1,60 @@
+# @raiton/i18n
+
+Executable internationalisation for Raiton: typed catalogs, ICU messages, locale negotiation,
+tenant overrides and translation CI.
+
+## Install
+
+```bash
+bun add @raiton/i18n
+```
+
+## Minimal usage
+
+```ts
+import {MemoryI18nAdapter, createI18nKernel} from "@raiton/i18n"
+
+const kernel = await createI18nKernel({defaultLocale: "fr", supportedLocales: ["fr", "en"]}, {
+  adapter: new MemoryI18nAdapter(),
+})
+await kernel.catalog.publish({
+  namespace: "app",
+  locale: "fr",
+  messages: [{key: "inbox", value: "{count, plural, one {# message} other {# messages}}"}],
+})
+const result = await kernel.translations.translate("inbox", {
+  locale: "en",
+  namespace: "app",
+  variables: {count: 2},
+})
+```
+
+## Capabilities
+
+- `catalogs` — namespaces, locales, versions, messages, translations.
+- `icu` — plurals, select/gender, numbers, currencies, dates.
+- `negotiation` — Accept-Language, preferences, fallback traces.
+- `tenant-overrides` — tenant/organisation/brand overrides with priority.
+- `ci` — key extraction, missing/invalid/obsolete checks.
+
+## Surfaces
+
+- REST contracts with scopes in `I18N_HTTP_CONTRACTS`.
+- MCP: `i18n.translate`, `i18n.catalog`, `i18n.locales`, `i18n.negotiate`, `i18n.override`.
+- CLI: `raiton i18n init|doctor|capabilities|sync|extract|check|translate|negotiate|override|generate`.
+- CQRS: one command/query per action.
+- Persistence: `I18nAdapter`, `MemoryI18nAdapter`, SQL/adapter generator.
+
+## Rules
+
+- Fail closed on invalid config, malformed ICU and missing variables in strict mode.
+- Never cross tenants.
+- Never log secrets or raw personal data.
+- One handler per action across all surfaces.
+
+## Docs
+
+- `README.md` (English) and `README.fr.md` (French)
+- `docs/errors.md` / `docs/errors.fr.md`
+- `docs/security.md` / `docs/security.fr.md`
+- `docs/migration.md` / `docs/migration.fr.md`
