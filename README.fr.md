@@ -38,6 +38,16 @@ const rendered = await kernel.translations.translate("inbox", {
 // rendered.value === "3 messages" ; rendered.trace.fallbackUsed === true
 ```
 
+## Artifact Bridge
+
+Le Bolt se consomme via l'**Artifact Bridge** Raiton, chemin d'intégration par défaut. Son `package.json` déclare :
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+Le bridge découvre et monte `I18nPlugin`, les handlers CQRS, les événements, les contrats HTTP, `I18nMcpServer`, les outils d'agents, les ressources Studio et les descripteurs de jobs. Le code applicatif n'appelle pas `app.register(new I18nPlugin())` et ne câble aucune surface à la main. Le plugin programmatique reste disponible via `@raiton/i18n/plugin` pour les intégrations hors bridge.
+
 ## Objectif
 
 `@raiton/i18n` est la couche d'internationalisation de l'écosystème Raiton. Il porte les
