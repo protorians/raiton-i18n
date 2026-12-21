@@ -5,7 +5,7 @@
 > Catalogues typés, messages ICU, négociation de locale, surcharges tenant et CI de traduction.
 
 **Famille** : Application Services & DX  
-**Framework cible** : Raiton `6.20.1-beta.42`
+**Framework cible** : Raiton `6.22.0-beta.48`
 
 ## Démarrage rapide
 

@@ -1,6 +1,6 @@
 {
   "name": "@raiton/i18n",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Executable internationalisation for the Raiton framework: typed catalogs, ICU messages, locale negotiation, tenant overrides and translation CI.",
   "repository": {
     "type": "git",
@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.20.1-beta.42",
+    "raiton": "^6.22.0-beta.48",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -72,7 +72,7 @@
     "@raiton/compliance": "^0.0.1",
     "@raiton/notify": "^0.1.0",
     "@raiton/studio": "^0.1.0",
-    "raiton": "^6.20.1-beta.42"
+    "raiton": "^6.22.0-beta.48"
   },
   "peerDependenciesMeta": {
     "@raiton/ai": {

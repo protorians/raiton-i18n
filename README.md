@@ -5,7 +5,7 @@
 > Typed catalogs, ICU messages, locale negotiation, tenant overrides and translation CI.
 
 **Family**: Application Services & DX  
-**Target framework**: Raiton `6.20.1-beta.42`
+**Target framework**: Raiton `6.22.0-beta.48`
 
 ## Quick start
 
