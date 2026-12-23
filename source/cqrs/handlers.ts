@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {I18nRuntime} from "../kernel.ts"
 import type {
   CatalogMessageInput,
@@ -25,6 +26,7 @@ function actorOf(payload: Record<string, any>): I18nActor {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RegisterLocaleCommand)
 export class RegisterLocaleHandler {
   async handle(message: any) {
@@ -40,6 +42,7 @@ export class RegisterLocaleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeclareNamespaceCommand)
 export class DeclareNamespaceHandler {
   async handle(message: any) {
@@ -54,6 +57,7 @@ export class DeclareNamespaceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PublishCatalogCommand)
 export class PublishCatalogHandler {
   async handle(message: any) {
@@ -69,6 +73,7 @@ export class PublishCatalogHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.TranslateQuery)
 export class TranslateHandler {
   async handle(message: any) {
@@ -85,6 +90,7 @@ export class TranslateHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.FormatQuery)
 export class FormatHandler {
   async handle(message: any) {
@@ -97,6 +103,7 @@ export class FormatHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.NegotiateQuery)
 export class NegotiateHandler {
   async handle(message: any) {
@@ -110,6 +117,7 @@ export class NegotiateHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListLocalesQuery)
 export class ListLocalesHandler {
   async handle(message: any) {
@@ -117,6 +125,7 @@ export class ListLocalesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListMessagesQuery)
 export class ListMessagesHandler {
   async handle(message: any) {
@@ -127,6 +136,7 @@ export class ListMessagesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListCatalogsQuery)
 export class ListCatalogsHandler {
   async handle(message: any) {
@@ -139,6 +149,7 @@ export class ListCatalogsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListTranslationsQuery)
 export class ListTranslationsHandler {
   async handle(message: any) {
@@ -151,6 +162,7 @@ export class ListTranslationsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeclareOverrideCommand)
 export class DeclareOverrideHandler {
   async handle(message: any) {
@@ -172,6 +184,7 @@ export class DeclareOverrideHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteOverrideCommand)
 export class DeleteOverrideHandler {
   async handle(message: any) {
@@ -180,6 +193,7 @@ export class DeleteOverrideHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListOverridesQuery)
 export class ListOverridesHandler {
   async handle(message: any) {
@@ -194,6 +208,7 @@ export class ListOverridesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RunCiCheckCommand)
 export class RunCiCheckHandler {
   async handle(message: any) {
@@ -208,6 +223,7 @@ export class RunCiCheckHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ExtractKeysCommand)
 export class ExtractKeysHandler {
   async handle(message: any) {
@@ -220,6 +236,7 @@ export class ExtractKeysHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.I18nHealthQuery)
 export class I18nHealthHandler {
   async handle(_message: any) {

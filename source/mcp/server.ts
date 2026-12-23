@@ -1,4 +1,4 @@
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import type {NegotiationStrategy, OverrideScope} from "../types.ts"
 import {I18nRuntime} from "../kernel.ts"
 
@@ -13,9 +13,10 @@ function kernel() {
  * services as HTTP, CLI and Studio: authorization, tenant resolution and
  * fallback are not reimplemented here.
  */
+@Hookable()
 @McpServer({
   name: "i18n",
-  version: "0.1.0",
+  version: "0.1.0-beta.3",
   path: "/__raiton/mcp/i18n",
   description: "Internationalisation : catalogues, ICU, négociation, surcharges tenant et contrôle CI.",
   exposeDestructive: false,

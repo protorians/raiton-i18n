@@ -65,7 +65,7 @@ export abstract class I18nDomainCommand extends RaitonCommand {
 export default class I18nCommand extends I18nDomainCommand {
   readonly name = "i18n"
   readonly description = "Internationalisation (@raiton/i18n)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.3"
 
   register(): void {
     const i18n = this.i18nParent
